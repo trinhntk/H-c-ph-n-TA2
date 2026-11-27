@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tra điểm Tiếng Anh 2 - N12</title>
+<style>
+  :root{
+    --primary:#1d4ed8;
+    --primary-dark:#1e3a8a;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --danger:#dc2626;
+    --ok:#15803d;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, "Segoe UI", sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:24px 16px 60px;
+  }
+  header.top{
+    text-align:center;
+    margin-bottom:24px;
+  }
+  header.top h1{
+    font-size:1.25rem;
+    margin:0 0 4px;
+    color:var(--primary-dark);
+  }
+  header.top p{
+    margin:2px 0;
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    padding:20px;
+    margin-bottom:20px;
+    border:1px solid var(--border);
+  }
+  .card h2{
+    font-size:1.05rem;
+    margin:0 0 16px;
+    color:var(--primary-dark);
+  }
+  label{
+    display:block;
+    font-size:0.9rem;
+    font-weight:bold;
+    margin-bottom:6px;
+    margin-top:14px;
+  }
+  label:first-of-type{margin-top:0;}
+  input[type="text"]{
+    width:100%;
+    padding:11px 12px;
+    font-size:1rem;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#fff;
+    color:var(--text);
+  }
+  input[type="text"]:focus{
+    outline:2px solid var(--primary);
+    outline-offset:1px;
+    border-color:var(--primary);
+  }
+  .dob-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1.2fr;
+    gap:8px;
+  }
+  select{
+    width:100%;
+    padding:11px 8px;
+    font-size:1rem;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#fff;
+    color:var(--text);
+  }
+  select:focus{
+    outline:2px solid var(--primary);
+    outline-offset:1px;
+    border-color:var(--primary);
+  }
+  button{
+    margin-top:20px;
+    width:100%;
+    padding:13px;
+    font-size:1.05rem;
+    font-weight:bold;
+    color:#fff;
+    background:var(--primary);
+    border:none;
+    border-radius:9px;
+    cursor:pointer;
+  }
+  button:hover{background:var(--primary-dark);}
+  button:active{transform:translateY(1px);}
+  .msg{
+    margin-top:14px;
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:0.92rem;
+    display:none;
+  }
+  .msg.error{
+    display:block;
+    background:#fef2f2;
+    color:var(--danger);
+    border:1px solid #fecaca;
+  }
+  #result{display:none;}
+  .student-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:8px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:14px;
+    margin-bottom:16px;
+  }
+  .student-head .name{
+    font-size:1.15rem;
+    font-weight:bold;
+    color:var(--primary-dark);
+  }
+  .student-head .meta{
+    font-size:0.88rem;
+    color:var(--muted);
+  }
+  .score-block{
+    margin-bottom:16px;
+    padding:14px 16px;
+    background:#f8fafc;
+    border-radius:10px;
+    border:1px solid var(--border);
+  }
+  .score-block-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:bold;
+    font-size:1rem;
+    margin-bottom:8px;
+    color:var(--text);
+  }
+  .score-block-title .score-value{
+    font-size:1.3rem;
+    color:var(--primary);
+    font-weight:bold;
+  }
+  .sub-list{
+    list-style:none;
+    margin:8px 0 0;
+    padding:0;
+    font-size:0.9rem;
+    color:var(--muted);
+  }
+  .sub-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:5px 0;
+    border-top:1px dashed var(--border);
+  }
+  .sub-list li:first-child{border-top:none;}
+  .sub-list li span:last-child{
+    font-weight:bold;
+    color:var(--text);
+  }
+  .note{
+    margin-top:18px;
+    padding:14px 16px;
+    background:#fffbeb;
+    border:1px solid #fde68a;
+    border-radius:10px;
+    font-size:0.88rem;
+    line-height:1.5;
+    color:#92400e;
+  }
+  .note strong{color:#7c2d12;}
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.8rem;
+    margin-top:30px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ ĐÔNG Á</h1>
+    <p>Tra cứu điểm học phần Tiếng Anh 2</p>
+    <p>Lớp học phần: Tiếng Anh 2-1-1-26(N12)</p>
+  </header>
+
+  <div class="card">
+    <h2>Nhập thông tin để tra điểm</h2>
+    <form id="lookup-form" autocomplete="off">
+      <label for="maSo">Mã sinh viên</label>
+      <input type="text" id="maSo" inputmode="numeric" placeholder="VD: 25004606" required>
+
+      <label>Ngày sinh</label>
+      <div class="dob-row">
+        <select id="dobDay" required><option value="">Ngày</option></select>
+        <select id="dobMonth" required><option value="">Tháng</option></select>
+        <select id="dobYear" required><option value="">Năm</option></select>
+      </div>
+
+      <button type="submit">Tra cứu điểm</button>
+      <div id="errorMsg" class="msg error"></div>
+    </form>
+  </div>
+
+  <div class="card" id="result">
+    <div class="student-head">
+      <div>
+        <div class="name" id="r-name"></div>
+        <div class="meta">Mã SV: <span id="r-maso"></span> &nbsp;·&nbsp; Lớp quản lý: <span id="r-lop"></span></div>
+      </div>
+    </div>
+
+    <div class="score-block">
+      <div class="score-block-title">
+        <span>1. Điểm nói</span>
+        <span class="score-value" id="r-noi"></span>
+      </div>
+      <ul class="sub-list">
+        <li><span>1.1. Điểm phần nói 1</span><span id="r-noi1"></span></li>
+        <li><span>1.2. Điểm phần nói 2</span><span id="r-noi2"></span></li>
+        <li><span>1.3. Thời gian trong file ghi âm (bắt đầu - kết thúc)</span><span id="r-thoigian"></span></li>
+      </ul>
+    </div>
+
+    <div class="score-block">
+      <div class="score-block-title">
+        <span>2. Điểm nghe</span>
+        <span class="score-value" id="r-nghe"></span>
+      </div>
+    </div>
+
+    <div class="score-block">
+      <div class="score-block-title">
+        <span>3. Điểm giữa kì</span>
+        <span class="score-value" id="r-giuaky"></span>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Lưu ý:</strong> Nếu cần phúc khảo, sinh viên vui lòng liên hệ trực tiếp <strong>Khoa Ngôn Ngữ Anh</strong>
+      (tầng 7 - tòa Thuận Thành). Khi đến phúc khảo, sinh viên cần cung cấp đầy đủ thông tin
+      (họ tên, mã sinh viên, lớp quản lý, điểm đang khiếu nại) để khoa rà lại.
+    </div>
+  </div>
+
+  <footer>&copy; 2026 - Trang tra điểm cá nhân sinh viên</footer>
+</div>
+
+<script>
+// Dữ liệu điểm của lớp - sinh ra từ file "Lớp TA2.xlsx"
+const STUDENTS = [
+ {"stt":"1","maSo":"25004606","hoTen":"Nguyễn Đức An","ngaySinh":"06/05/2007","lop":"DCOT.16.8","noi1":"0.5","noi2":"0","diemNoi":"0.5","batDau":"1:21:07","ketThuc":"1:22:58","diemNghe":"1.5","diemGiuaKy":"1"},
+ {"stt":"2","maSo":"25004796","hoTen":"Bùi Thị Vân Anh","ngaySinh":"23/10/2007","lop":"DCNNTQ.16.6","noi1":"2.5","noi2":"4","diemNoi":"6.5","batDau":"1:00:00","ketThuc":"3:32:00","diemNghe":"6.5","diemGiuaKy":"6.5"},
+ {"stt":"3","maSo":"25004670","hoTen":"Đặng Đức Anh","ngaySinh":"27/08/2007","lop":"DCOT.16.8","noi1":"2","noi2":"0.5","diemNoi":"2.5","batDau":"1:22:58","ketThuc":"1:24:53","diemNghe":"3","diemGiuaKy":"2.75"},
+ {"stt":"4","maSo":"25004658","hoTen":"Đoàn Phương Anh","ngaySinh":"09/09/2007","lop":"DCNNTQ.16.6","noi1":"2","noi2":"4","diemNoi":"6","batDau":"3:32:00","ketThuc":"5:57:00","diemNghe":"3","diemGiuaKy":"4.5"},
+ {"stt":"5","maSo":"25002751","hoTen":"Hoàng Tuấn Anh","ngaySinh":"20/09/2007","lop":"DCOT.16.5","noi1":"1","noi2":"0","diemNoi":"1","batDau":"1:24:53","ketThuc":"1:27:13","diemNghe":"1","diemGiuaKy":"1"},
+ {"stt":"6","maSo":"25001161","hoTen":"Lê Thị Vân Anh","ngaySinh":"02/07/2007","lop":"DCNNTQ.16.2","noi1":"1.5","noi2":"2","diemNoi":"3.5","batDau":"5:57:00","ketThuc":"9:28:00","diemNghe":"3.5","diemGiuaKy":"3.5"},
+ {"stt":"7","maSo":"25003219","hoTen":"Phạm Lan Anh","ngaySinh":"04/07/2007","lop":"DCNNTQ.16.5","noi1":"3","noi2":"5","diemNoi":"8","batDau":"31:49","ketThuc":"34:20","diemNghe":"5","diemGiuaKy":"6.5"},
+ {"stt":"8","maSo":"25004969","hoTen":"Nguyễn Tiến Dũng","ngaySinh":"13/05/2007","lop":"DCOT.16.8","noi1":"1","noi2":"0","diemNoi":"1","batDau":"58:43","ketThuc":"1:00:51","diemNghe":"2","diemGiuaKy":"1.5"},
+ {"stt":"9","maSo":"25004656","hoTen":"Vương Thùy Dương","ngaySinh":"22/03/2007","lop":"DCNNTQ.16.6","noi1":"2.5","noi2":"4.5","diemNoi":"7","batDau":"34:20","ketThuc":"36:54","diemNghe":"6","diemGiuaKy":"6.5"},
+ {"stt":"10","maSo":"25004708","hoTen":"Phạm Thị Thanh Giang","ngaySinh":"23/03/2006","lop":"DCNNTQ.16.7","noi1":"4","noi2":"4","diemNoi":"8","batDau":"9:28:00","ketThuc":"11:41:00","diemNghe":"1","diemGiuaKy":"4.5"},
+ {"stt":"11","maSo":"25003145","hoTen":"Phạm Thị Thu Hiền","ngaySinh":"08/10/2007","lop":"DCNNTQ.16.5","noi1":"2.5","noi2":"2","diemNoi":"4.5","batDau":"36:54","ketThuc":"39:52","diemNghe":"3.5","diemGiuaKy":"4"},
+ {"stt":"12","maSo":"25005173","hoTen":"Lê Xuân Hòa","ngaySinh":"27/12/2007","lop":"DCOT.16.8","noi1":"","noi2":"","diemNoi":"0","batDau":"","ketThuc":"","diemNghe":"","diemGiuaKy":"0"},
+ {"stt":"13","maSo":"25005027","hoTen":"Nguyễn Văn Hòa","ngaySinh":"05/08/2007","lop":"DCOT.16.8","noi1":"2","noi2":"1.5","diemNoi":"3.5","batDau":"1:00:51","ketThuc":"1:03:18","diemNghe":"2.5","diemGiuaKy":"3"},
+ {"stt":"14","maSo":"25003191","hoTen":"Lê Thị Thu Huế","ngaySinh":"14/02/2007","lop":"DCNNTQ.16.5","noi1":"1.5","noi2":"0","diemNoi":"1.5","batDau":"39:52","ketThuc":"42:15","diemNghe":"0.5","diemGiuaKy":"1"},
+ {"stt":"15","maSo":"25004754","hoTen":"Nguyễn Viết Minh Huy","ngaySinh":"24/05/2007","lop":"DCOT.16.8","noi1":"1","noi2":"2","diemNoi":"3","batDau":"1:27:13","ketThuc":"1:29:52","diemNghe":"4.5","diemGiuaKy":"3.75"},
+ {"stt":"16","maSo":"20232782","hoTen":"Phạm Thị Huyền","ngaySinh":"23/02/2005","lop":"DCQTM.14.4","noi1":"2","noi2":"4","diemNoi":"6","batDau":"42:15","ketThuc":"44:36","diemNghe":"2.5","diemGiuaKy":"4.25"},
+ {"stt":"17","maSo":"25005130","hoTen":"Đỗ Văn Hưng","ngaySinh":"13/03/2007","lop":"DCOT.16.8","noi1":"0","noi2":"0","diemNoi":"0","batDau":"1:03:18","ketThuc":"1:04:43","diemNghe":"4","diemGiuaKy":"2"},
+ {"stt":"18","maSo":"25005190","hoTen":"Lê Quốc Khánh","ngaySinh":"02/09/2007","lop":"DCOT.16.8","noi1":"1","noi2":"0","diemNoi":"1","batDau":"1:04:43","ketThuc":"1:06:47","diemNghe":"1.5","diemGiuaKy":"1.25"},
+ {"stt":"19","maSo":"25003763","hoTen":"Lục Thị Minh Khánh","ngaySinh":"28/06/2007","lop":"DCNNTQ.16.5","noi1":"2","noi2":"1.5","diemNoi":"3.5","batDau":"11:41:00","ketThuc":"15:59:00","diemNghe":"3.5","diemGiuaKy":"3.5"},
+ {"stt":"20","maSo":"25001185","hoTen":"Lương Đức Khoa","ngaySinh":"27/04/2007","lop":"DCOT.16.3","noi1":"2","noi2":"3","diemNoi":"5","batDau":"1:06:47","ketThuc":"1:09:48","diemNghe":"5","diemGiuaKy":"5"},
+ {"stt":"21","maSo":"25004512","hoTen":"Lê Công Khu","ngaySinh":"12/11/2007","lop":"DCOT.16.8","noi1":"0","noi2":"0","diemNoi":"0","batDau":"1:29:52","ketThuc":"1:31:41","diemNghe":"0.5","diemGiuaKy":"0.25"},
+ {"stt":"22","maSo":"25004305","hoTen":"Trần Thị Ngọc Lan","ngaySinh":"25/05/2007","lop":"DCNNTQ.16.6","noi1":"2.5","noi2":"4.5","diemNoi":"7","batDau":"44:36","ketThuc":"48:26","diemNghe":"3","diemGiuaKy":"5"},
+ {"stt":"23","maSo":"25003545","hoTen":"Nguyễn Ngọc Linh","ngaySinh":"10/12/2007","lop":"DCNNTQ.16.5","noi1":"0","noi2":"2.5","diemNoi":"2.5","batDau":"48:26","ketThuc":"51:43","diemNghe":"1","diemGiuaKy":"1.75"},
+ {"stt":"24","maSo":"25003239","hoTen":"Nguyễn Phương Linh","ngaySinh":"02/10/2007","lop":"DCNNTQ.16.5","noi1":"1","noi2":"0","diemNoi":"1","batDau":"51:43","ketThuc":"53:39","diemNghe":"2.5","diemGiuaKy":"1.75"},
+ {"stt":"25","maSo":"25004847","hoTen":"Nguyễn Thị Mai Loan","ngaySinh":"14/06/2006","lop":"DCNNTQ.16.6","noi1":"3","noi2":"4","diemNoi":"7","batDau":"15:59:00","ketThuc":"18:35:00","diemNghe":"3.5","diemGiuaKy":"5.25"},
+ {"stt":"26","maSo":"25005162","hoTen":"Nguyễn Khánh Ly","ngaySinh":"26/10/2007","lop":"DCNNTQ.16.7","noi1":"1.5","noi2":"1.5","diemNoi":"3","batDau":"18:35:00","ketThuc":"21:35:00","diemNghe":"3.5","diemGiuaKy":"3.25"},
+ {"stt":"27","maSo":"25003151","hoTen":"Nguyễn Thị Na","ngaySinh":"11/09/2007","lop":"DCNNTQ.16.5","noi1":"2","noi2":"0.5","diemNoi":"2.5","batDau":"53:39","ketThuc":"55:52","diemNghe":"1.5","diemGiuaKy":"2"},
+ {"stt":"28","maSo":"25000211","hoTen":"Bùi Thị Linh Ngân","ngaySinh":"30/11/2007","lop":"DCNNTQ.16.1","noi1":"0","noi2":"1","diemNoi":"1","batDau":"1:09:48","ketThuc":"1:12:06","diemNghe":"0.5","diemGiuaKy":"0.75"},
+ {"stt":"29","maSo":"25004786","hoTen":"Dương Hải Nhi","ngaySinh":"29/06/2005","lop":"DCNNTQ.16.6","noi1":"1","noi2":"0","diemNoi":"1","batDau":"21:35:00","ketThuc":"23:20:00","diemNghe":"3","diemGiuaKy":"2"},
+ {"stt":"30","maSo":"25004998","hoTen":"Ngô Văn Phúc","ngaySinh":"08/11/2007","lop":"DCOT.16.8","noi1":"1","noi2":"2","diemNoi":"3","batDau":"1:31:41","ketThuc":"1:34:04","diemNghe":"2","diemGiuaKy":"2.5"},
+ {"stt":"31","maSo":"25004919","hoTen":"Dương Hữu Quân","ngaySinh":"18/09/2006","lop":"DCOT.16.8","noi1":"2","noi2":"2","diemNoi":"4","batDau":"1:34:04","ketThuc":"1:35:46","diemNghe":"4","diemGiuaKy":"4"},
+ {"stt":"32","maSo":"25004256","hoTen":"Trần Thị Như Quỳnh","ngaySinh":"02/07/2007","lop":"DCNNTQ.16.6","noi1":"1.5","noi2":"2.5","diemNoi":"4","batDau":"1:12:06","ketThuc":"1:15:24","diemNghe":"0.5","diemGiuaKy":"2.25"},
+ {"stt":"33","maSo":"25002209","hoTen":"Lương Phương Thảo","ngaySinh":"21/04/2007","lop":"DCNNTQ.16.3","noi1":"3","noi2":"0.5","diemNoi":"3.5","batDau":"23:20:00","ketThuc":"26:04","diemNghe":"5","diemGiuaKy":"4.25"},
+ {"stt":"34","maSo":"25000544","hoTen":"Bùi Quang Thắng","ngaySinh":"18/12/2007","lop":"DCOT.16.2","noi1":"2","noi2":"1.5","diemNoi":"3.5","batDau":"1:15:24","ketThuc":"1:17:27","diemNghe":"1","diemGiuaKy":"2.25"},
+ {"stt":"35","maSo":"25004866","hoTen":"Đỗ Thị Thu Thùy","ngaySinh":"29/07/2007","lop":"DCNNTQ.16.7","noi1":"4","noi2":"4.5","diemNoi":"8.5","batDau":"26:04","ketThuc":"29:02","diemNghe":"4","diemGiuaKy":"6.25"},
+ {"stt":"36","maSo":"25004364","hoTen":"Nguyễn Thị Thùy","ngaySinh":"04/06/2006","lop":"DCNNTQ.16.6","noi1":"2.5","noi2":"2.5","diemNoi":"5","batDau":"55:52","ketThuc":"58:43","diemNghe":"1.5","diemGiuaKy":"3.25"},
+ {"stt":"37","maSo":"25004867","hoTen":"Nguyễn Mai Trang","ngaySinh":"05/07/2007","lop":"DCNNTQ.16.6","noi1":"2.5","noi2":"2","diemNoi":"4.5","batDau":"1:17:27","ketThuc":"1:19:28","diemNghe":"1.5","diemGiuaKy":"3"},
+ {"stt":"38","maSo":"25005288","hoTen":"Đỗ Anh Tuấn","ngaySinh":"21/03/2007","lop":"DCNNTQ.16.7","noi1":"0","noi2":"0","diemNoi":"0","batDau":"1:19:28","ketThuc":"1:21:07","diemNghe":"0.5","diemGiuaKy":"0.25"},
+ {"stt":"39","maSo":"25005090","hoTen":"Hoàng Anh Tuấn","ngaySinh":"09/06/2007","lop":"DCOT.16.8","noi1":"1.5","noi2":"1","diemNoi":"2.5","batDau":"1:35:46","ketThuc":"1:38:44","diemNghe":"9.5","diemGiuaKy":"6"},
+ {"stt":"40","maSo":"25006487","hoTen":"Đinh Phương Vi","ngaySinh":"10/11/2006","lop":"DCNNTQ.16.7","noi1":"2.5","noi2":"4","diemNoi":"6.5","batDau":"29:02","ketThuc":"31:49","diemNghe":"2.5","diemGiuaKy":"4.5"}
+];
+
+function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+
+const dayEl = document.getElementById('dobDay');
+const monthEl = document.getElementById('dobMonth');
+const yearEl = document.getElementById('dobYear');
+
+for (let d = 1; d <= 31; d++) {
+  const o = document.createElement('option');
+  o.value = pad2(d); o.textContent = pad2(d);
+  dayEl.appendChild(o);
+}
+for (let m = 1; m <= 12; m++) {
+  const o = document.createElement('option');
+  o.value = pad2(m); o.textContent = pad2(m);
+  monthEl.appendChild(o);
+}
+const nowYear = new Date().getFullYear();
+for (let y = nowYear - 10; y >= nowYear - 40; y--) {
+  const o = document.createElement('option');
+  o.value = "" + y; o.textContent = "" + y;
+  yearEl.appendChild(o);
+}
+
+function showError(msg){
+  const el = document.getElementById('errorMsg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function clearError(){
+  const el = document.getElementById('errorMsg');
+  el.style.display = 'none';
+  el.textContent = '';
+}
+
+function fmtScore(v){
+  if (v === "" || v === null || v === undefined) return "Chưa có dữ liệu";
+  return v;
+}
+
+document.getElementById('lookup-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  clearError();
+  document.getElementById('result').style.display = 'none';
+
+  const maSo = document.getElementById('maSo').value.trim();
+  const d = dayEl.value, m = monthEl.value, y = yearEl.value;
+
+  if (!maSo || !d || !m || !y) {
+    showError('Vui lòng nhập đầy đủ Mã sinh viên và Ngày sinh.');
+    return;
+  }
+
+  const ngaySinh = d + '/' + m + '/' + y;
+  const sv = STUDENTS.find(function(s){
+    return s.maSo === maSo && s.ngaySinh === ngaySinh;
+  });
+
+  if (!sv) {
+    showError('Không tìm thấy thông tin phù hợp. Vui lòng kiểm tra lại Mã sinh viên và Ngày sinh.');
+    return;
+  }
+
+  document.getElementById('r-name').textContent = sv.hoTen;
+  document.getElementById('r-maso').textContent = sv.maSo;
+  document.getElementById('r-lop').textContent = sv.lop;
+  document.getElementById('r-noi').textContent = fmtScore(sv.diemNoi);
+  document.getElementById('r-noi1').textContent = fmtScore(sv.noi1);
+  document.getElementById('r-noi2').textContent = fmtScore(sv.noi2);
+  document.getElementById('r-thoigian').textContent = (sv.batDau && sv.ketThuc) ? (sv.batDau + ' - ' + sv.ketThuc) : 'Chưa có dữ liệu';
+  document.getElementById('r-nghe').textContent = fmtScore(sv.diemNghe);
+  document.getElementById('r-giuaky').textContent = fmtScore(sv.diemGiuaKy);
+
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+</body>
+</html>
